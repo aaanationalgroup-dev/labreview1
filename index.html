@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Life Science Regent Exam Review</title>
+    <title>Lab Review</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -115,7 +115,7 @@
 
 <div class="container">
     <header>
-        <h1>Life Science Regent Exam Review</h1>
+        <h1>Lab Review</h1>
     </header>
 
     <div class="controls">
@@ -128,59 +128,100 @@
         const voiceSelect = document.getElementById('voice-select');
         let synth = window.speechSynthesis;
         let voices = [];
+        let isVoicesLoaded = false;
 
         function populateVoiceList() {
+            if (isVoicesLoaded) return;
+            // 清空下拉菜单
+            voiceSelect.innerHTML = '';
+            
+            // 过滤并存储英文语音
             voices = synth.getVoices().filter(voice => voice.lang.startsWith('en'));
+            
+            if (voices.length === 0) {
+                console.warn('No English voices found. The Read Content function may not work.');
+                return;
+            }
+
+            // 填充下拉菜单
             voices.forEach(voice => {
                 const option = document.createElement('option');
                 option.textContent = voice.name + ' (' + voice.lang + ')';
                 option.setAttribute('data-name', voice.name);
                 voiceSelect.appendChild(option);
             });
+            isVoicesLoaded = true;
         }
 
+        // 立即尝试加载语音列表，以应对在 DOMContentLoaded 之前加载完成的浏览器
+        populateVoiceList(); 
+        
+        // 监听 voiceschanged 事件，这是确保加载语音的最可靠方式
         if (synth.onvoiceschanged !== undefined) {
             synth.onvoiceschanged = populateVoiceList;
         }
 
-        // MODIFICATION START: New logic to only read English parts (class .read-aloud) 
-        // and ignore Chinese annotations (class .cn-anno)
         function readContent() {
             if (synth.speaking) {
                 synth.cancel();
                 return;
             }
 
+            if (!isVoicesLoaded) {
+                 // 如果语音未加载，则重新尝试加载并通知用户
+                populateVoiceList();
+                if (!isVoicesLoaded) {
+                    alert('Speech voices are not yet loaded. Please try again in a moment or check browser settings.');
+                    return;
+                }
+            }
+
             const readAloudBlocks = contentContainer.querySelectorAll('.read-aloud');
             let allContent = '';
 
             readAloudBlocks.forEach(block => {
-                // Clone the block to manipulate it without affecting the displayed content
+                // 克隆节点以在不影响显示内容的情况下删除中文注释
                 const clone = block.cloneNode(true);
                 
-                // Remove Chinese annotation spans from the clone
+                // 移除中文注释 span (class .cn-anno)
                 clone.querySelectorAll('.cn-anno').forEach(span => span.remove());
                 
-                // Get the cleaned text content
+                // 获取清理后的英文文本内容
                 let content = clone.innerText;
                 
-                // Strip LaTeX delimiters for clean reading
+                // 移除 LaTeX 标记，确保朗读更流畅
                 content = content.replace(/\$\$|\$/g, ''); 
                 
                 allContent += content + ' ';
             });
             
+            if (allContent.trim().length === 0) return;
+
             const utterThis = new SpeechSynthesisUtterance(allContent);
             
+            // 获取选定的声音
             const selectedOption = voiceSelect.selectedOptions[0];
-            const voiceName = selectedOption.getAttribute('data-name');
-            utterThis.voice = voices.find(voice => voice.name === voiceName);
+            const voiceName = selectedOption ? selectedOption.getAttribute('data-name') : null;
+            
+            // 从 voices 数组中找到对应的 voice 对象
+            const selectedVoice = voices.find(voice => voice.name === voiceName);
+
+            // 设置选定的声音或使用默认的第一个英文声音
+            if (selectedVoice) {
+                utterThis.voice = selectedVoice;
+            } else if (voices.length > 0) {
+                // 确保至少使用一个英文声音作为备用
+                 utterThis.voice = voices[0];
+            } else {
+                // 如果没有声音加载，则取消操作
+                alert("No English speech voice available in your browser.");
+                return;
+            }
             
             utterThis.pitch = 1;
             utterThis.rate = 1;
             synth.speak(utterThis);
         }
-        // MODIFICATION END
     </script>
     
     <div id="questions-container">
