@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Science Regent Exam Review</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 20px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+        .controls select, .controls button {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+        .controls button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+        }
+        .question-block {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #0056b3;
+        }
+        /* New styles for structured content */
+        .cn-translation {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+        .english-answer {
+            border-left: 4px solid #ffc107;
+            padding-left: 10px;
+            background-color: #fff9e6;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        .cn-anno {
+            color: #000;
+            font-weight: normal;
+        }
+        /* End new styles */
+        .options-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        .options-list li {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        .correct-answer {
+            color: #28a745;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .explanation {
+            border-left: 4px solid #ffc107;
+            padding-left: 10px;
+            background-color: #fff9e6;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #ddd;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Life Science Regent Exam Review</h1>
+    </header>
+
+    <div class="controls">
+        <select id="voice-select"></select>
+        <button onclick="readContent()">Read Content</button>
+    </div>
+
+    <script>
+        const contentContainer = document.querySelector('.container');
+        const voiceSelect = document.getElementById('voice-select');
+        let synth = window.speechSynthesis;
+        let voices = [];
+
+        function populateVoiceList() {
+            voices = synth.getVoices().filter(voice => voice.lang.startsWith('en'));
+            voices.forEach(voice => {
+                const option = document.createElement('option');
+                option.textContent = voice.name + ' (' + voice.lang + ')';
+                option.setAttribute('data-name', voice.name);
+                voiceSelect.appendChild(option);
+            });
+        }
+
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        }
+
+        // MODIFICATION START: New logic to only read English parts (class .read-aloud) 
+        // and ignore Chinese annotations (class .cn-anno)
+        function readContent() {
+            if (synth.speaking) {
+                synth.cancel();
+                return;
+            }
+
+            const readAloudBlocks = contentContainer.querySelectorAll('.read-aloud');
+            let allContent = '';
+
+            readAloudBlocks.forEach(block => {
+                // Clone the block to manipulate it without affecting the displayed content
+                const clone = block.cloneNode(true);
+                
+                // Remove Chinese annotation spans from the clone
+                clone.querySelectorAll('.cn-anno').forEach(span => span.remove());
+                
+                // Get the cleaned text content
+                let content = clone.innerText;
+                
+                // Strip LaTeX delimiters for clean reading
+                content = content.replace(/\$\$|\$/g, ''); 
+                
+                allContent += content + ' ';
+            });
+            
+            const utterThis = new SpeechSynthesisUtterance(allContent);
+            
+            const selectedOption = voiceSelect.selectedOptions[0];
+            const voiceName = selectedOption.getAttribute('data-name');
+            utterThis.voice = voices.find(voice => voice.name === voiceName);
+            
+            utterThis.pitch = 1;
+            utterThis.rate = 1;
+            synth.speak(utterThis);
+        }
+        // MODIFICATION END
+    </script>
+    
+    <div id="questions-container">
+        <div class="question-block">
+            <h2 class="read-aloud" style="color: #007bff; text-align: center; margin-bottom: 15px;">Review Sheet for Lab Final Questions &amp; Answers</h2>
+        </div>
+        
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">1. What are the components of blood? List the functions of each component.</div>
+            <div class="cn-translation">中文版问题： 血液的组成成分是什么？列出每种成分的功能。</div>
+            <div class="english-answer read-aloud">
+                <p><strong>Blood is composed of two main components: Plasma <span class="cn-anno">(血浆)</span> and Formed Elements <span class="cn-anno">(or blood cells)</span>.</strong></p>
+                <ul>
+                    <li><strong>Plasma <span class="cn-anno">(血浆)</span>:</strong> This is the liquid matrix of blood, making up about 55% of the total volume.
+                        <span class="cn-anno">Function:</span> It is mostly water (about 92%), serving as a solvent to carry dissolved substances, including nutrients <span class="cn-anno">(营养物质)</span>, hormones <span class="cn-anno">(激素)</span>, waste products <span class="cn-anno">(废物)</span>, and proteins <span class="cn-anno">(蛋白质)</span> (like albumin, globulins, and fibrinogen). It plays a crucial role in maintaining blood volume, pH balance, and body temperature regulation.
+                    </li>
+                    <li><strong>Formed Elements <span class="cn-anno">(有形成分)</span>:</strong> These are the cellular and cell fragment components, making up about 45% of the total volume. They include:
+                        <ul>
+                            <li><strong>Erythrocytes <span class="cn-anno">(Red Blood Cells or RBCs - 红细胞)</span>:</strong>
+                                <span class="cn-anno">Function:</span> Primarily responsible for **oxygen transport** <span class="cn-anno">(氧气运输)</span> from the lungs to the tissues, and $\text{CO}_2$ transport from the tissues back to the lungs. This is achieved through the protein **hemoglobin** <span class="cn-anno">(血红蛋白)</span> they contain.
+                            </li>
+                            <li><strong>Leukocytes <span class="cn-anno">(White Blood Cells or WBCs - 白细胞)</span>:</strong>
+                                <span class="cn-anno">Function:</span> Crucial part of the **immune system** <span class="cn-anno">(免疫系统)</span>. They defend the body against pathogens <span class="cn-anno">(病原体)</span>, foreign invaders, and abnormal cells.
+                            </li>
+                            <li><strong>Platelets <span class="cn-anno">(Thrombocytes - 血小板)</span>:</strong>
+                                <span class="cn-anno">Function:</span> Essential for **hemostasis** <span class="cn-anno">(止血)</span>, the process of stopping bleeding. They form a temporary platelet plug <span class="cn-anno">(血小板栓)</span> and release factors necessary for **blood clotting** <span class="cn-anno">(血液凝固)</span>.
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <hr>
+        
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">2. Name the different types of white blood cells. How are leukocytes (white blood cells) different from erythrocytes (red blood cells) in terms of appearance and number in a normal blood smear?</div>
+            <div class="cn-translation">中文版问题： 列出不同类型的白细胞。在一个正常的血涂片中，白细胞（WBCs）在外形和数量上与红细胞（RBCs）有何不同？</div>
+            <div class="english-answer read-aloud">
+                <p>The different types of leukocytes <span class="cn-anno">(WBCs - 白细胞)</span> are divided into two main groups:</p>
+                <ol>
+                    <li><strong>Granulocytes <span class="cn-anno">(粒细胞 - contain visible granules)</span>:</strong>
+                        <ul>
+                            <li>**Neutrophils <span class="cn-anno">(中性粒细胞)</span>:** Most numerous; phagocytic <span class="cn-anno">(吞噬性的)</span>.</li>
+                            <li>**Eosinophils <span class="cn-anno">(嗜酸性粒细胞)</span>:** Attack parasitic worms; lessen allergic reactions.</li>
+                            <li>**Basophils <span class="cn-anno">(嗜碱性粒细胞)</span>:** Release histamine <span class="cn-anno">(组织胺)</span> and other inflammation mediators.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Agranulocytes <span class="cn-anno">(无粒细胞 - lack visible granules)</span>:</strong>
+                        <ul>
+                            <li>**Lymphocytes <span class="cn-anno">(淋巴细胞)</span>:** Key players in specific immunity <span class="cn-anno">(特异性免疫)</span> (T cells and B cells).</li>
+                            <li>**Monocytes <span class="cn-anno">(单核细胞)</span>:** Leave the bloodstream to become large phagocytic cells called **macrophages** <span class="cn-anno">(巨噬细胞)</span>.</li>
+                        </ul>
+                    </li>
+                </ol>
+                <p><strong>Differences between Leukocytes and Erythrocytes:</strong></p>
+                <table>
+                    <tr><th>Feature <span class="cn-anno">(特征)</span></th><th>Leukocytes <span class="cn-anno">(WBCs - 白细胞)</span></th><th>Erythrocytes <span class="cn-anno">(RBCs - 红细胞)</span></th></tr>
+                    <tr>
+                        <td>Appearance <span class="cn-anno">(外形)</span></td>
+                        <td>Larger; have a **nucleus** <span class="cn-anno">(细胞核)</span>; often irregular shape.</td>
+                        <td>Smaller; **lack a nucleus** <span class="cn-anno">(无细胞核)</span> when mature; biconcave disc shape <span class="cn-anno">(双凹圆盘形)</span>.</td>
+                    </tr>
+                    <tr>
+                        <td>Number <span class="cn-anno">(数量)</span></td>
+                        <td>Far less numerous. Normal count is about $4,000-11,000$ per cubic millimeter <span class="cn-anno">($\mathrm{mm}^3$)</span>.</td>
+                        <td>Extremely numerous. Normal count is about $4.5-5.5$ million per cubic millimeter <span class="cn-anno">($\mathrm{mm}^3$)</span>.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <hr>
+
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">3. Review the slides of blood diseases such as sickle cell anemia, leukemia, and malaria. How do these blood smears differ from a normal blood smear? What causes these diseases?</div>
+            <div class="cn-translation">中文版问题： 复习镰状细胞贫血、白血病和疟疾等血液疾病的切片。这些血涂片与正常的血涂片有何不同？这些疾病是由什么引起的？</div>
+            <div class="english-answer read-aloud">
+                <table>
+                    <tr><th>Disease <span class="cn-anno">(疾病)</span></th><th>Appearance in Blood Smear <span class="cn-anno">(血涂片外观)</span></th><th>Cause <span class="cn-anno">(病因)</span></th></tr>
+                    <tr>
+                        <td>**Sickle Cell Anemia** <span class="cn-anno">(镰状细胞贫血)</span></td>
+                        <td>Many RBCs are crescent or "sickle" shaped <span class="cn-anno">(镰刀形)</span>, especially when oxygen levels are low. Normal RBCs are round.</td>
+                        <td>A genetic disorder <span class="cn-anno">(遗传性疾病)</span> caused by a mutation in the **beta-globin gene** <span class="cn-anno">($\beta$-珠蛋白基因)</span>, leading to abnormal hemoglobin (HbS).</td>
+                    </tr>
+                    <tr>
+                        <td>**Leukemia** <span class="cn-anno">(白血病)</span></td>
+                        <td>Characterized by a significantly **abnormally high number of WBCs** <span class="cn-anno">(白细胞数量异常增高)</span>, often immature or abnormal in appearance, crowding out normal RBCs and platelets.</td>
+                        <td>A type of cancer <span class="cn-anno">(癌症)</span> of the blood-forming tissues, specifically bone marrow <span class="cn-anno">(骨髓)</span>, resulting in the uncontrolled production of non-functional or poorly functioning leukocytes.</td>
+                    </tr>
+                    <tr>
+                        <td>**Malaria** <span class="cn-anno">(疟疾)</span></td>
+                        <td>The presence of the **Malaria parasite** (*Plasmodium*) <span class="cn-anno">(疟原虫)</span> *inside* the RBCs. The parasites appear as small, distinct structures (rings, schizonts) within the cytoplasm of the infected red blood cells.</td>
+                        <td>Caused by infection with the *Plasmodium* parasite, transmitted to humans through the bite of an infected female **Anopheles mosquito** <span class="cn-anno">(按蚊)</span>.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <hr>
+
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">4. Review the parts of the heart, and know the circuit of blood flow through it.</div>
+            <div class="cn-translation">中文版问题： 复习心脏的各个部分，并了解血液流经心脏的循环路径。</div>
+            <div class="english-answer read-aloud">
+                <p><strong>Parts of the Heart <span class="cn-anno">(心脏的各个部分)</span>:</strong></p>
+                <p>The heart <span class="cn-anno">(心脏)</span> has four chambers <span class="cn-anno">(四个腔室)</span>:</p>
+                <ul>
+                    <li>Two **Atria** <span class="cn-anno">(心房)</span>: Right Atrium <span class="cn-anno">(右心房)</span> and Left Atrium <span class="cn-anno">(左心房)</span> – receiving chambers.</li>
+                    <li>Two **Ventricles** <span class="cn-anno">(心室)</span>: Right Ventricle <span class="cn-anno">(右心室)</span> and Left Ventricle <span class="cn-anno">(左心室)</span> – pumping chambers.</li>
+                </ul>
+                <p>It also has four valves <span class="cn-anno">(四个瓣膜)</span> to ensure unidirectional flow:</p>
+                <ul>
+                    <li>**Atrioventricular (AV) Valves** <span class="cn-anno">(房室瓣)</span>: Tricuspid <span class="cn-anno">(三尖瓣)</span> (Right) and Mitral/Bicuspid <span class="cn-anno">(二尖瓣)</span> (Left).</li>
+                    <li>**Semilunar Valves** <span class="cn-anno">(半月瓣)</span>: Pulmonary <span class="cn-anno">(肺动脉瓣)</span> (Right) and Aortic <span class="cn-anno">(主动脉瓣)</span> (Left).</li>
+                </ul>
+                <p><strong>Circuit of Blood Flow <span class="cn-anno">(血液循环路径)</span>:</strong></p>
+                <ol>
+                    <li>**Deoxygenated blood** <span class="cn-anno">(脱氧血)</span> enters the **Right Atrium** <span class="cn-anno">(右心房)</span> from the body via the Vena Cavae <span class="cn-anno">(腔静脉)</span>.</li>
+                    <li>Passes through the **Tricuspid Valve** <span class="cn-anno">(三尖瓣)</span> into the **Right Ventricle** <span class="cn-anno">(右心室)</span>.</li>
+                    <li>The Right Ventricle pumps blood through the **Pulmonary Semilunar Valve** <span class="cn-anno">(肺动脉半月瓣)</span> into the **Pulmonary Artery** <span class="cn-anno">(肺动脉)</span>.</li>
+                    <li>The Pulmonary Artery carries blood to the **Lungs** <span class="cn-anno">(肺)</span> (Pulmonary Circuit - 肺循环) where it is oxygenated <span class="cn-anno">(充氧)</span>.</li>
+                    <li>**Oxygenated blood** <span class="cn-anno">(含氧血)</span> returns from the lungs via the Pulmonary Veins <span class="cn-anno">(肺静脉)</span> to the **Left Atrium** <span class="cn-anno">(左心房)</span>.</li>
+                    <li>Passes through the **Mitral/Bicuspid Valve** <span class="cn-anno">(二尖瓣)</span> into the **Left Ventricle** <span class="cn-anno">(左心室)</span>.</li>
+                    <li>The thick-walled Left Ventricle pumps blood through the **Aortic Semilunar Valve** <span class="cn-anno">(主动脉半月瓣)</span> into the **Aorta** <span class="cn-anno">(主动脉)</span>.</li>
+                    <li>The Aorta distributes the oxygenated blood to the rest of the **Body** <span class="cn-anno">(Systemic Circuit - 体循环)</span>.</li>
+                </ol>
+            </div>
+        </div>
+        <hr>
+
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">5. Describe arteries, veins, and capillaries. In which type of vessel does diffusion of materials take place?</div>
+            <div class="cn-translation">中文版问题： 描述动脉、静脉和毛细血管。物质的扩散发生在哪个类型的血管中？</div>
+            <div class="english-answer read-aloud">
+                <ul>
+                    <li>**Arteries** <span class="cn-anno">(动脉)</span>:
+                        <ul>
+                            <li><span class="cn-anno">Structure:</span> Thick, muscular, and elastic walls <span class="cn-anno">(厚、肌肉发达、有弹性)</span>. The largest arteries have a thick tunica media <span class="cn-anno">(中膜)</span> to withstand the high pressure from the heart.</li>
+                            <li><span class="cn-anno">Function:</span> Carry blood **away** from the heart <span class="cn-anno">(通常是含氧血, except for the Pulmonary Artery)</span>. They branch into smaller **arterioles** <span class="cn-anno">(小动脉)</span>.</li>
+                        </ul>
+                    </li>
+                    <li>**Veins** <span class="cn-anno">(静脉)</span>:
+                        <ul>
+                            <li><span class="cn-anno">Structure:</span> Thinner walls <span class="cn-anno">(较薄的壁)</span> and larger lumens <span class="cn-anno">(内腔)</span>. They contain **valves** <span class="cn-anno">(瓣膜)</span> to prevent the backflow of blood, especially in limbs, as pressure is low.</li>
+                            <li><span class="cn-anno">Function:</span> Carry blood **toward** the heart <span class="cn-anno">(通常是脱氧血, except for the Pulmonary Veins)</span>. They receive blood from **venules** <span class="cn-anno">(小静脉)</span>.</li>
+                        </ul>
+                    </li>
+                    <li>**Capillaries** <span class="cn-anno">(毛细血管)</span>:
+                        <ul>
+                            <li><span class="cn-anno">Structure:</span> Extremely thin walls <span class="cn-anno">(极薄的壁)</span>, consisting of only a single layer of endothelial cells <span class="cn-anno">(内皮细胞)</span>. They are the smallest and most numerous vessels.</li>
+                            <li><span class="cn-anno">Function:</span> They form vast networks called capillary beds <span class="cn-anno">(毛细血管网)</span> and connect arterioles and venules.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p>**Diffusion of materials** <span class="cn-anno">(物质的扩散)</span> takes place in the **Capillaries** <span class="cn-anno">(毛细血管)</span>. Their thin, single-cell walls and large surface area are ideally suited for the rapid exchange of gases <span class="cn-anno">(like $\mathrm{O}_2$ and $\mathrm{CO}_2$)</span>, nutrients <span class="cn-anno">(营养物质)</span>, and waste products <span class="cn-anno">(废物)</span> between the blood and the surrounding tissues.</p>
+            </div>
+        </div>
+        <hr>
+
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">6. Review the auscultatory method of measuring blood pressure. What do the terms systolic and diastolic mean?</div>
+            <div class="cn-translation">中文版问题： 复习听诊法测量血压。收缩压和舒张压这两个术语是什么意思？</div>
+            <div class="english-answer read-aloud">
+                <p><strong>Auscultatory Method <span class="cn-anno">(听诊法)</span>:</strong></p>
+                <p>This method uses a **sphygmomanometer** <span class="cn-anno">(血压计)</span> (cuff and gauge) and a **stethoscope** <span class="cn-anno">(听诊器)</span> to measure blood pressure. The process involves:</p>
+                <ol>
+                    <li>Inflating the cuff to a pressure higher than the systolic pressure, completely occluding <span class="cn-anno">(阻塞)</span> the brachial artery <span class="cn-anno">(肱动脉)</span>.</li>
+                    <li>Slowly releasing the pressure while listening over the artery with the stethoscope.</li>
+                    <li>The first sound heard (tapping sounds, known as **Korotkoff sounds** <span class="cn-anno">(- 柯氏音)</span>) is the **systolic pressure** <span class="cn-anno">(收缩压)</span>. This is the pressure at which blood first starts to spurt through the partially compressed artery.</li>
+                    <li>The point at which the sounds disappear (or become very muffled) is the **diastolic pressure** <span class="cn-anno">(舒张压)</span>. This is the pressure when the artery is no longer compressed and the blood flow is smooth.</li>
+                </ol>
+                <p><strong>Terms:</strong></p>
+                <ul>
+                    <li>**Systolic** <span class="cn-anno">(收缩压)</span>: The pressure exerted by the blood on the artery walls when the **ventricles are contracting** <span class="cn-anno">(心室收缩)</span> and ejecting blood into the arteries. It represents the *peak* pressure in the arteries.</li>
+                    <li>**Diastolic** <span class="cn-anno">(舒张压)</span>: The pressure exerted by the blood on the artery walls when the **ventricles are relaxed** <span class="cn-anno">(心室舒张)</span> and filling with blood. It represents the *minimum* pressure in the arteries.</li>
+                </ul>
+            </div>
+        </div>
+        <hr>
+
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">7. Review the anatomy of the respiratory system. Define the terms: vital capacity, tidal volume, inspiratory/expiratory reserve volume. What is the name of the instrument used to measure these volumes?</div>
+            <div class="cn-translation">中文版问题： 复习呼吸系统的解剖结构。定义以下术语：肺活量、潮气量、吸气/呼气储备量。用来测量这些容积的仪器叫什么名字？</div>
+            <div class="english-answer read-aloud">
+                <p><strong>Anatomy of the Respiratory System <span class="cn-anno">(呼吸系统解剖结构)</span>:</strong></p>
+                <p>The system includes the upper tract (nose, pharynx <span class="cn-anno">(- 咽)</span>, larynx <span class="cn-anno">(- 喉)</span>) and the lower tract (trachea <span class="cn-anno">(- 气管)</span>, bronchi <span class="cn-anno">(- 支气管)</span>, bronchioles <span class="cn-anno">(- 细支气管)</span>, and **alveoli** <span class="cn-anno">(- 肺泡)</span> in the lungs <span class="cn-anno">(- 肺)</span>. The primary function is **gas exchange** <span class="cn-anno">(气体交换)</span> in the alveoli.</p>
+                <p><strong>Definitions of Respiratory Volumes and Capacities:</strong></p>
+                <ul>
+                    <li>**Tidal Volume (TV)** <span class="cn-anno">(潮气量)</span>: The amount of air inhaled or exhaled with a **normal, quiet breath** <span class="cn-anno">(一次平静呼吸)</span>.</li>
+                    <li>**Inspiratory Reserve Volume (IRV)** <span class="cn-anno">(吸气储备量)</span>: The maximum amount of air that can be **forcefully inhaled** <span class="cn-anno">(用力吸入)</span> after a normal tidal volume inspiration.</li>
+                    <li>**Expiratory Reserve Volume (ERV)** <span class="cn-anno">(呼气储备量)</span>: The maximum amount of air that can be **forcefully exhaled** <span class="cn-anno">(用力呼出)</span> after a normal tidal volume expiration.</li>
+                    <li>**Vital Capacity (VC)** <span class="cn-anno">(肺活量)</span>: The maximum amount of air that can be exhaled after a maximum inhalation <span class="cn-anno">($VC = TV + IRV + ERV$)</span>. It represents the total volume of air that can be exchanged in a single, deep breath.</li>
+                </ul>
+                <p><strong>Instrument:</strong></p>
+                <p>The instrument used to measure these respiratory volumes is called a **Spirometer** <span class="cn-anno">(肺活量计)</span>.</p>
+            </div>
+        </div>
+        <hr>
+
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">8. Name the bones of the appendicular/axial skeleton. Identify the structures of the osteon, and know the functions of each one.</div>
+            <div class="cn-translation">中文版问题： 说出四肢骨骼/中轴骨骼的骨骼名称。识别骨单位（osteon）的结构，并了解每个结构的功能。</div>
+            <div class="english-answer read-aloud">
+                <p><strong>Skeletal Divisions <span class="cn-anno">(骨骼分部)</span>:</strong></p>
+                <ul>
+                    <li>**Axial Skeleton** <span class="cn-anno">(中轴骨骼)</span>: Forms the central axis of the body.
+                        <ul>
+                            <li><span class="cn-anno">Bones:</span> Skull <span class="cn-anno">(颅骨)</span>, Vertebral Column <span class="cn-anno">(脊柱)</span>, Ribs <span class="cn-anno">(肋骨)</span>, and Sternum <span class="cn-anno">(胸骨)</span>.</li>
+                            <li><span class="cn-anno">Function:</span> Protects internal organs and provides central support for the body.</li>
+                        </ul>
+                    </li>
+                    <li>**Appendicular Skeleton** <span class="cn-anno">(四肢骨骼)</span>: Composed of the limbs <span class="cn-anno">(四肢)</span> and the girdles <span class="cn-anno">(带骨)</span> that attach them to the axial skeleton.
+                        <ul>
+                            <li><span class="cn-anno">Bones:</span> Pectoral Girdle <span class="cn-anno">(肩带)</span> (Clavicle <span class="cn-anno">(- 锁骨)</span>, Scapula <span class="cn-anno">(- 肩胛骨)</span>), Upper Limbs <span class="cn-anno">(上肢)</span> (Humerus <span class="cn-anno">(- 肱骨)</span>, Radius <span class="cn-anno">(- 桡骨)</span>, Ulna <span class="cn-anno">(- 尺骨)</span>, Carpals, Metacarpals, Phalanges), Pelvic Girdle <span class="cn-anno">(骨盆带)</span> (Os Coxae), and Lower Limbs <span class="cn-anno">(下肢)</span> (Femur <span class="cn-anno">(- 股骨)</span>, Tibia <span class="cn-anno">(- 胫骨)</span>, Fibula <span class="cn-anno">(- 腓骨)</span>, Tarsals, Metatarsals, Phalanges).</li>
+                            <li><span class="cn-anno">Function:</span> Facilitates movement and locomotion.</li>
+                        </ul>
+                    </li>
+                </ul>
+                <p><strong>Structures of the Osteon (Haversian System) <span class="cn-anno">(骨单位/哈弗斯系统结构)</span>:</strong></p>
+                <p>The osteon is the fundamental structural unit of compact bone <span class="cn-anno">(密质骨)</span>.</p>
+                <table>
+                    <tr><th>Structure <span class="cn-anno">(结构)</span></th><th>Function <span class="cn-anno">(功能)</span></th></tr>
+                    <tr>
+                        <td>**Central (Haversian) Canal** <span class="cn-anno">(中央管/哈弗斯管)</span></td>
+                        <td>Runs through the core of the osteon, containing **blood vessels** <span class="cn-anno">(血管)</span> and **nerves** <span class="cn-anno">(神经)</span> to supply the bone cells.</td>
+                    </tr>
+                    <tr>
+                        <td>**Lamellae** <span class="cn-anno">(骨板)</span></td>
+                        <td>Concentric rings of bone matrix <span class="cn-anno">(骨基质)</span> surrounding the central canal. Provide the bone's strength and rigidity.</td>
+                    </tr>
+                    <tr>
+                        <td>**Lacunae** <span class="cn-anno">(骨陷窝)</span></td>
+                        <td>Small spaces located between the lamellae that house the mature bone cells, called **osteocytes** <span class="cn-anno">(骨细胞)</span>.</td>
+                    </tr>
+                    <tr>
+                        <td>**Canaliculi** <span class="cn-anno">(骨小管)</span></td>
+                        <td>Tiny canals that radiate outward from the central canal, connecting lacunae to each other and to the central canal. Allow **nutrient delivery** <span class="cn-anno">(营养输送)</span> and **waste removal** <span class="cn-anno">(废物清除)</span> for the osteocytes.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <hr>
+
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">9. What is a joint? What are the different types of joints?</div>
+            <div class="cn-translation">中文版问题： 什么是关节？关节有哪些不同的类型？</div>
+            <div class="english-answer read-aloud">
+                <p>A **Joint** <span class="cn-anno">(关节)</span>, or **articulation** <span class="cn-anno">(关节)</span>, is a point where **two or more bones meet** <span class="cn-anno">(两块或更多骨头相交)</span> in the body. Their primary function is to hold the skeleton together and give it mobility.</p>
+                <p>Joints are classified structurally based on the type of material binding the bones together (fibrous, cartilaginous, or synovial) and functionally based on the degree of movement they allow (synarthroses, amphiarthroses, or diarthroses).</p>
+                <p><strong>Main Structural Types of Joints <span class="cn-anno">(主要的结构类型)</span>:</strong></p>
+                <ol>
+                    <li>**Fibrous Joints** <span class="cn-anno">(纤维关节)</span>:
+                        <ul>
+                            <li><span class="cn-anno">Binding Material:</span> Dense fibrous connective tissue <span class="cn-anno">(致密纤维结缔组织)</span>.</li>
+                            <li><span class="cn-anno">Movement:</span> Generally **immovable** <span class="cn-anno">(不可移动 - synarthroses)</span>.</li>
+                            <li><span class="cn-anno">Examples:</span> Sutures <span class="cn-anno">(缝合)</span> of the skull.</li>
+                        </ul>
+                    </li>
+                    <li>**Cartilaginous Joints** <span class="cn-anno">(软骨关节)</span>:
+                        <ul>
+                            <li><span class="cn-anno">Binding Material:</span> Cartilage <span class="cn-anno">(软骨)</span> (hyaline or fibrocartilage).</li>
+                            <li><span class="cn-anno">Movement:</span> Can be slightly movable <span class="cn-anno">(**amphiarthroses** - 微动关节)</span> or immovable.</li>
+                            <li><span class="cn-anno">Examples:</span> Intervertebral discs <span class="cn-anno">(椎间盘)</span>, Pubic symphysis <span class="cn-anno">(耻骨联合)</span>.</li>
+                        </ul>
+                    </li>
+                    <li>**Synovial Joints** <span class="cn-anno">(滑膜关节)</span>:
+                        <ul>
+                            <li><span class="cn-anno">Binding Material:</span> Articulating bones are separated by a **fluid-filled joint cavity** <span class="cn-anno">(充满液体的关节腔)</span>.</li>
+                            <li><span class="cn-anno">Movement:</span> Freely movable <span class="cn-anno">(**diarthroses** - 动关节)</span>. Most joints in the body (like knee, elbow, shoulder).</li>
+                            <li><span class="cn-anno">Subtypes:</span> Based on shape: Plane <span class="cn-anno">(平面)</span>, Hinge <span class="cn-anno">(铰链)</span>, Pivot <span class="cn-anno">(枢轴)</span>, Condylar <span class="cn-anno">(髁状)</span>, Saddle <span class="cn-anno">(鞍状)</span>, Ball-and-Socket <span class="cn-anno">(球窝)</span>.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <hr>
+
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">10. What are the different types of body movement?</div>
+            <div class="cn-translation">中文版问题： 人体运动有哪些不同的类型？</div>
+            <div class="english-answer read-aloud">
+                <p>Body movements are typically described in anatomical terms, often occurring at synovial joints. Key types include:</p>
+                <ol>
+                    <li>**Gliding/Sliding** <span class="cn-anno">(滑动)</span>: Flat bone surfaces slide or glide over one another (e.g., wrist, ankle).</li>
+                    <li>**Angular Movements** <span class="cn-anno">(角运动)</span>: Change the angle between two bones.
+                        <ul>
+                            <li>**Flexion** <span class="cn-anno">(屈曲)</span>: Decreases the angle of the joint (e.g., bending the elbow).</li>
+                            <li>**Extension** <span class="cn-anno">(伸展)</span>: Increases the angle of the joint (e.g., straightening the elbow).</li>
+                            <li>**Hyperextension** <span class="cn-anno">(超伸)</span>: Extension beyond the anatomical position.</li>
+                            <li>**Abduction** <span class="cn-anno">(外展)</span>: Movement away from the midline (e.g., lifting arm out to the side).</li>
+                            <li>**Adduction** <span class="cn-anno">(内收)</span>: Movement toward the midline (e.g., bringing arm back to the body).</li>
+                            <li>**Circumduction** <span class="cn-anno">(环绕)</span>: Movement of a limb in a cone shape (combination of flexion, extension, abduction, and adduction).</li>
+                        </ul>
+                    </li>
+                    <li>**Rotation** <span class="cn-anno">(旋转)</span>: Turning a bone around its own long axis (e.g., turning head side-to-side).</li>
+                    <li>**Special Movements** <span class="cn-anno">(特殊运动)</span>:
+                        <ul>
+                            <li>**Supination** <span class="cn-anno">(旋后)</span> (palm up) and **Pronation** <span class="cn-anno">(旋前)</span> (palm down) (forearm).</li>
+                            <li>**Dorsiflexion** <span class="cn-anno">(背屈)</span> (foot upward) and **Plantar Flexion** <span class="cn-anno">(跖屈)</span> (foot downward).</li>
+                            <li>**Inversion** <span class="cn-anno">(内翻)</span> (sole of foot medially) and **Eversion** <span class="cn-anno">(外翻)</span> (sole of foot laterally).</li>
+                            <li>**Protraction** <span class="cn-anno">(前突)</span> and **Retraction** <span class="cn-anno">(后缩)</span> (jaw, shoulder).</li>
+                            <li>**Elevation** <span class="cn-anno">(上提)</span> and **Depression** <span class="cn-anno">(下压)</span> (jaw, shoulder).</li>
+                            <li>**Opposition** <span class="cn-anno">(对掌)</span> (thumb touching other fingers).</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <hr>
+
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">11. Describe the differences between skeletal, smooth, and cardiac muscle.</div>
+            <div class="cn-translation">中文版问题： 描述骨骼肌、平滑肌和心肌之间的区别。</div>
+            <div class="english-answer read-aloud">
+                <table>
+                    <tr><th>Feature <span class="cn-anno">(特征)</span></th><th>Skeletal Muscle <span class="cn-anno">(骨骼肌)</span></th><th>Smooth Muscle <span class="cn-anno">(平滑肌)</span></th><th>Cardiac Muscle <span class="cn-anno">(心肌)</span></th></tr>
+                    <tr>
+                        <td>**Location** <span class="cn-anno">(位置)</span></td>
+                        <td>Attached to bones <span class="cn-anno">(附着在骨骼上)</span> or skin.</td>
+                        <td>Walls of hollow organs <span class="cn-anno">(空心器官的壁)</span> (e.g., stomach, intestines, blood vessels).</td>
+                        <td>Only in the walls of the heart <span class="cn-anno">(心脏壁)</span>.</td>
+                    </tr>
+                    <tr>
+                        <td>**Appearance** <span class="cn-anno">(外观)</span></td>
+                        <td>**Striated** <span class="cn-anno">(有横纹)</span> (striped); long, cylindrical cells.</td>
+                        <td>**Non-striated** <span class="cn-anno">(无横纹)</span>; spindle-shaped cells <span class="cn-anno">(梭形)</span>.</td>
+                        <td>**Striated** <span class="cn-anno">(有横纹)</span>; branching cells <span class="cn-anno">(分支细胞)</span> with **intercalated discs** <span class="cn-anno">(闰盘)</span>.</td>
+                    </tr>
+                    <tr>
+                        <td>**Nuclei** <span class="cn-anno">(细胞核)</span></td>
+                        <td>Multiple, peripheral <span class="cn-anno">(多个，位于细胞边缘)</span>.</td>
+                        <td>Single, central <span class="cn-anno">(单个，位于中央)</span>.</td>
+                        <td>One or two, central <span class="cn-anno">(一个或两个，位于中央)</span>.</td>
+                    </tr>
+                    <tr>
+                        <td>**Control** <span class="cn-anno">(控制)</span></td>
+                        <td>**Voluntary** <span class="cn-anno">(随意控制)</span> (conscious control).</td>
+                        <td>**Involuntary** <span class="cn-anno">(不随意控制)</span> (autonomic nervous system).</td>
+                        <td>**Involuntary** <span class="cn-anno">(不随意控制)</span>.</td>
+                    </tr>
+                    <tr>
+                        <td>**Function** <span class="cn-anno">(功能)</span></td>
+                        <td>Body movement <span class="cn-anno">(身体运动)</span>, posture <span class="cn-anno">(姿势)</span>, heat generation.</td>
+                        <td>Propel substances along internal passageways <span class="cn-anno">(推动物质通过内部通道)</span> (peristalsis - 蠕动).</td>
+                        <td>Pumping blood <span class="cn-anno">(泵血)</span> throughout the body.</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <hr>
+
+        <div class="question-block review-question">
+            <div class="question-text read-aloud">12. Know the structure and function of a neuron. What is myelin, and what type of cell produces it?</div>
+            <div class="cn-translation">中文版问题： 了解神经元的结构和功能。什么是髓鞘，它是由哪种细胞产生的？</div>
+            <div class="english-answer read-aloud">
+                <p><strong>Structure and Function of a Neuron <span class="cn-anno">(神经元的结构和功能)</span>:</strong></p>
+                <p>A **Neuron** <span class="cn-anno">(神经元)</span> is the fundamental functional unit of the nervous system. It is a specialized cell that transmits electrical and chemical signals <span class="cn-anno">(电化学信号)</span>.</p>
+                <p><strong>Main Structures:</strong></p>
+                <ul>
+                    <li>**Cell Body (Soma)** <span class="cn-anno">(胞体)</span>: Contains the nucleus <span class="cn-anno">(细胞核)</span> and organelles <span class="cn-anno">(细胞器)</span>. It is the neuron's metabolic center.</li>
+                    <li>**Dendrites** <span class="cn-anno">(树突)</span>: Numerous, short, and highly branched extensions that **receive signals** <span class="cn-anno">(接收信号)</span> from other neurons and convey them toward the cell body.</li>
+                    <li>**Axon** <span class="cn-anno">(轴突)</span>: A single, long extension that **transmits signals (action potentials)** <span class="cn-anno">(传递信号/动作电位)</span> away from the cell body to other neurons, muscles, or glands.</li>
+                    <li>**Axon Terminals** <span class="cn-anno">(轴突末梢)</span>: The end of the axon where neurotransmitters <span class="cn-anno">(神经递质)</span> are released into the synapse <span class="cn-anno">(突触)</span> to communicate with the next cell.</li>
+                </ul>
+                <p><strong>Myelin <span class="cn-anno">(髓鞘)</span>:</strong></p>
+                <ul>
+                    <li><span class="cn-anno">Definition:</span> **Myelin** is a white, fatty, insulating layer <span class="cn-anno">(脂肪状的绝缘层)</span> that covers and protects the axons of many neurons.</li>
+                    <li><span class="cn-anno">Function:</span> It dramatically **increases the speed** <span class="cn-anno">(大大提高速度)</span> of nerve impulse (nerve signal) transmission <span class="cn-anno">(conduction)</span> along the axon (a process called saltatory conduction <span class="cn-anno">(- 跳跃传导)</span>).</li>
+                </ul>
+                <p><strong>Producing Cells:</strong></p>
+                <p>Myelin is produced by different types of glial cells <span class="cn-anno">(神经胶质细胞)</span> depending on the location:</p>
+                <ul>
+                    <li>**Schwann Cells** <span class="cn-anno">(施万细胞)</span>: Produce myelin in the **Peripheral Nervous System (PNS)** <span class="cn-anno">(周围神经系统)</span>.</li>
+                    <li>**Oligodendrocytes** <span class="cn-anno">(少突胶质细胞)</span>: Produce myelin in the **Central Nervous System (CNS)** <span class="cn-anno">(中枢神经系统)</span> (Brain and Spinal Cord).</li>
+                </ul>
+            </div>
+        </div>
+        </div>
+</div>
+
+</body>
+</html>
