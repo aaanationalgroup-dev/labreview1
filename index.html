@@ -189,7 +189,8 @@
                 // 获取清理后的英文文本内容
                 let content = clone.innerText;
                 
-                // 移除 LaTeX 标记，确保朗读更流畅
+                // 移除 LaTeX 标记，确保朗读更流畅。
+                // 注意：在最终HTML中，我已经将LaTeX替换为HTML，这里仅作为安全措施保留，防止有遗漏。
                 content = content.replace(/\$\$|\$/g, ''); 
                 
                 allContent += content + ' ';
@@ -241,7 +242,7 @@
                     <li><strong>Formed Elements <span class="cn-anno">(有形成分)</span>:</strong> These are the cellular and cell fragment components, making up about 45% of the total volume. They include:
                         <ul>
                             <li><strong>Erythrocytes <span class="cn-anno">(Red Blood Cells or RBCs - 红细胞)</span>:</strong>
-                                <span class="cn-anno">Function:</span> Primarily responsible for **oxygen transport** <span class="cn-anno">(氧气运输)</span> from the lungs to the tissues, and $\text{CO}_2$ transport from the tissues back to the lungs. This is achieved through the protein **hemoglobin** <span class="cn-anno">(血红蛋白)</span> they contain.
+                                <span class="cn-anno">Function:</span> Primarily responsible for **oxygen transport** <span class="cn-anno">(氧气运输)</span> from the lungs to the tissues, and CO<sub>2</sub> transport from the tissues back to the lungs. This is achieved through the protein **hemoglobin** <span class="cn-anno">(血红蛋白)</span> they contain.
                             </li>
                             <li><strong>Leukocytes <span class="cn-anno">(White Blood Cells or WBCs - 白细胞)</span>:</strong>
                                 <span class="cn-anno">Function:</span> Crucial part of the **immune system** <span class="cn-anno">(免疫系统)</span>. They defend the body against pathogens <span class="cn-anno">(病原体)</span>, foreign invaders, and abnormal cells.
@@ -286,8 +287,8 @@
                     </tr>
                     <tr>
                         <td>Number <span class="cn-anno">(数量)</span></td>
-                        <td>Far less numerous. Normal count is about $4,000-11,000$ per cubic millimeter <span class="cn-anno">($\mathrm{mm}^3$)</span>.</td>
-                        <td>Extremely numerous. Normal count is about $4.5-5.5$ million per cubic millimeter <span class="cn-anno">($\mathrm{mm}^3$)</span>.</td>
+                        <td>Far less numerous. Normal count is about 4,000-11,000 per cubic millimeter <span class="cn-anno">(mm<sup>3</sup>)</span>.</td>
+                        <td>Extremely numerous. Normal count is about 4.5-5.5 million per cubic millimeter <span class="cn-anno">(mm<sup>3</sup>)</span>.</td>
                     </tr>
                 </table>
             </div>
@@ -303,7 +304,7 @@
                     <tr>
                         <td>**Sickle Cell Anemia** <span class="cn-anno">(镰状细胞贫血)</span></td>
                         <td>Many RBCs are crescent or "sickle" shaped <span class="cn-anno">(镰刀形)</span>, especially when oxygen levels are low. Normal RBCs are round.</td>
-                        <td>A genetic disorder <span class="cn-anno">(遗传性疾病)</span> caused by a mutation in the **beta-globin gene** <span class="cn-anno">($\beta$-珠蛋白基因)</span>, leading to abnormal hemoglobin (HbS).</td>
+                        <td>A genetic disorder <span class="cn-anno">(遗传性疾病)</span> caused by a mutation in the **β-globin gene** <span class="cn-anno">(β-珠蛋白基因)</span>, leading to abnormal hemoglobin (HbS).</td>
                     </tr>
                     <tr>
                         <td>**Leukemia** <span class="cn-anno">(白血病)</span></td>
@@ -374,7 +375,7 @@
                         </ul>
                     </li>
                 </ul>
-                <p>**Diffusion of materials** <span class="cn-anno">(物质的扩散)</span> takes place in the **Capillaries** <span class="cn-anno">(毛细血管)</span>. Their thin, single-cell walls and large surface area are ideally suited for the rapid exchange of gases <span class="cn-anno">(like $\mathrm{O}_2$ and $\mathrm{CO}_2$)</span>, nutrients <span class="cn-anno">(营养物质)</span>, and waste products <span class="cn-anno">(废物)</span> between the blood and the surrounding tissues.</p>
+                <p>**Diffusion of materials** <span class="cn-anno">(物质的扩散)</span> takes place in the **Capillaries** <span class="cn-anno">(毛细血管)</span>. Their thin, single-cell walls and large surface area are ideally suited for the rapid exchange of gases <span class="cn-anno">(like O<sub>2</sub> and CO<sub>2</sub>)</span>, nutrients <span class="cn-anno">(营养物质)</span>, and waste products <span class="cn-anno">(废物)</span> between the blood and the surrounding tissues.</p>
             </div>
         </div>
         <hr>
@@ -411,7 +412,7 @@
                     <li>**Tidal Volume (TV)** <span class="cn-anno">(潮气量)</span>: The amount of air inhaled or exhaled with a **normal, quiet breath** <span class="cn-anno">(一次平静呼吸)</span>.</li>
                     <li>**Inspiratory Reserve Volume (IRV)** <span class="cn-anno">(吸气储备量)</span>: The maximum amount of air that can be **forcefully inhaled** <span class="cn-anno">(用力吸入)</span> after a normal tidal volume inspiration.</li>
                     <li>**Expiratory Reserve Volume (ERV)** <span class="cn-anno">(呼气储备量)</span>: The maximum amount of air that can be **forcefully exhaled** <span class="cn-anno">(用力呼出)</span> after a normal tidal volume expiration.</li>
-                    <li>**Vital Capacity (VC)** <span class="cn-anno">(肺活量)</span>: The maximum amount of air that can be exhaled after a maximum inhalation <span class="cn-anno">($VC = TV + IRV + ERV$)</span>. It represents the total volume of air that can be exchanged in a single, deep breath.</li>
+                    <li>**Vital Capacity (VC)** <span class="cn-anno">(肺活量)</span>: The maximum amount of air that can be exhaled after a maximum inhalation <span class="cn-anno">(VC = TV + IRV + ERV)</span>. It represents the total volume of air that can be exchanged in a single, deep breath.</li>
                 </ul>
                 <p><strong>Instrument:</strong></p>
                 <p>The instrument used to measure these respiratory volumes is called a **Spirometer** <span class="cn-anno">(肺活量计)</span>.</p>
@@ -512,6 +513,7 @@
                             <li>**Abduction** <span class="cn-anno">(外展)</span>: Movement away from the midline (e.g., lifting arm out to the side).</li>
                             <li>**Adduction** <span class="cn-anno">(内收)</span>: Movement toward the midline (e.g., bringing arm back to the body).</li>
                             <li>**Circumduction** <span class="cn-anno">(环绕)</span>: Movement of a limb in a cone shape (combination of flexion, extension, abduction, and adduction).</li>
+                            
                         </ul>
                     </li>
                     <li>**Rotation** <span class="cn-anno">(旋转)</span>: Turning a bone around its own long axis (e.g., turning head side-to-side).</li>
